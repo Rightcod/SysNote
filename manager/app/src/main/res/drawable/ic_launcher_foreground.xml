@@ -1,36 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="128dp"
-    android:height="128dp"
-    android:viewportWidth="128"
-    android:viewportHeight="128">
-    <!--
-      Asset: manager/app/src/main/res/drawable/ic_launcher_foreground.xml
-      Author: OukaroMF (GitHub: @OukaroMF / https://github.com/OukaroMF)
-      Description: BakaSU App Launcher Foreground Vector Graphic
-      Copyright (c) 2026 OukaroMF. All Rights Reserved.
-      Unauthorized copying, alteration, or commercial redistribution is strictly prohibited.
-    -->
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
 
-    <group
-        android:pivotX="64"
-        android:pivotY="64"
-        android:scaleX="0.7"
-        android:scaleY="0.7">
-        <path
-            android:pathData="M27.23,45.96H50.39V62.86C50.39,69.26 45.2,74.44 38.81,74.44V74.44C32.41,74.44 27.23,69.26 27.23,62.86V45.96Z"
-            android:strokeWidth="4"
-            android:fillColor="#00000000"
-            android:strokeColor="@color/ic_launcher_foreground" />
-        <path
-            android:pathData="M77.61,45.96H100.77V62.86C100.77,69.26 95.59,74.44 89.19,74.44V74.44C82.8,74.44 77.61,69.26 77.61,62.86V45.96Z"
-            android:strokeWidth="4"
-            android:fillColor="#00000000"
-            android:strokeColor="@color/ic_launcher_foreground" />
-        <path
-            android:pathData="M53.39,81.43L63.72,91.75C63.87,91.91 64.13,91.91 64.28,91.75L74.61,81.43"
-            android:strokeWidth="4"
-            android:fillColor="#00000000"
-            android:strokeColor="@color/ic_launcher_foreground"
-            android:strokeLineCap="round" />
-    </group>
+    <path
+        android:fillColor="#1E110D"
+        android:pathData="M37,29 C33.686,29 31,31.686 31,35 L31,73 C31,76.314 33.686,79 37,79 L67,79 C70.314,79 73,76.314 73,73 L73,44 L58,29 L37,29 Z M57,33 L69,45 L59,45 C57.895,45 57,44.105 57,43 L57,33 Z M39,52 L65,52 L65,56 L39,56 L39,52 Z M39,60 L65,60 L65,64 L39,64 L39,60 Z M39,68 L55,68 L55,72 L39,72 L39,68 Z" />
 </vector>

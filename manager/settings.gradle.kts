@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BakaSU"
+rootProject.name = "SysNote"
 include(":app")
 include(":baselineprofile")
 include(":lint-rules")

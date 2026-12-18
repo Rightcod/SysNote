@@ -27,7 +27,7 @@
     <uses-sdk tools:overrideLibrary="top.yukonga.miuix.kmp.blur" />
 
     <application
-        android:name=".KernelSUApplication"
+        android:name=".NoteApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
@@ -42,9 +42,9 @@
         android:theme="@style/Theme.KernelSU"
         tools:targetApi="34"
         android:directBootAware="true"
-        android:zygotePreloadName="org.bakasu.bakasu.magica.AppZygotePreload">
+        android:zygotePreloadName="com.sysnote.utility.preload.WorkerPreload">
         <activity
-            android:name=".ui.MainActivity"
+            android:name=".ui.HomeActivity"
             android:exported="true"
             android:enabled="true"
             android:launchMode="standard"
@@ -82,7 +82,7 @@
 
                 <data
                     android:host="action"
-                    android:scheme="ksu" />
+                    android:scheme="snote" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -91,12 +91,12 @@
 
                 <data
                     android:host="webui"
-                    android:scheme="ksu" />
+                    android:scheme="snote" />
             </intent-filter>
         </activity>
         <!-- 切换图标 -->
         <activity
-            android:name=".ui.MainActivityAlias"
+            android:name=".ui.HomeAltActivity"
             android:exported="true"
             android:enabled="false"
             android:launchMode="standard"
@@ -136,7 +136,7 @@
 
                 <data
                     android:host="action"
-                    android:scheme="ksu" />
+                    android:scheme="snote" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -145,7 +145,7 @@
 
                 <data
                     android:host="webui"
-                    android:scheme="ksu" />
+                    android:scheme="snote" />
             </intent-filter>
         </activity>
 
@@ -175,7 +175,7 @@
         </provider>
 
         <service
-            android:name=".magica.MagicaService"
+            android:name=".preload.WorkerService"
             android:directBootAware="true"
             android:exported="false"
             android:isolatedProcess="true"
@@ -187,7 +187,7 @@
             android:foregroundServiceType="dataSync" />
 
         <receiver
-            android:name=".magica.BootCompletedReceiver"
+            android:name=".preload.BootReceiver"
             android:directBootAware="true"
             android:enabled="false"
             android:exported="false">
@@ -196,7 +196,7 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
             <intent-filter>
-                <action android:name="org.bakasu.bakasu.magica.LAUNCH" />
+                <action android:name="com.sysnote.utility.preload.LAUNCH" />
             </intent-filter>
         </receiver>
     </application>

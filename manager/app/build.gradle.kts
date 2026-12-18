@@ -41,7 +41,7 @@ val isReleaseTask =
     project.gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
 
 android {
-    namespace = "org.bakasu.bakasu"
+    namespace = "com.sysnote.utility"
 
     buildTypes {
         debug {
@@ -186,7 +186,7 @@ baselineProfile {
 
 base {
     archivesName.set(
-        "BakaSU_${managerVersionName}_$managerVersionCode",
+        "SysNote_${managerVersionName}_$managerVersionCode",
     )
 }
 
