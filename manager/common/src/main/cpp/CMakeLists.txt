@@ -4,7 +4,7 @@
 # Sets the minimum version of CMake required to build the native library.
 cmake_minimum_required(VERSION 3.18.1)
 
-project("kernelsu")
+project("notecore")
 
 include(FetchContent)
 FetchContent_Declare(zstd
@@ -17,19 +17,19 @@ set(ZSTD_BUILD_DICTBUILDER OFF CACHE BOOL "")
 set(ZSTD_BUILD_TESTS OFF CACHE BOOL "")
 FetchContent_MakeAvailable(zstd)
 
-add_library(kernelsu
+add_library(notecore
         SHARED
         jni.c
         ksu.c
         legacy.c
 )
 
-target_include_directories(kernelsu PRIVATE . "${zstd_SOURCE_DIR}/lib")
+target_include_directories(notecore PRIVATE . "${zstd_SOURCE_DIR}/lib")
 
 find_library(log-lib log)
 
 target_link_libraries(
-        kernelsu
+        notecore
         libzstd_static
         ${log-lib}
 )
@@ -37,5 +37,5 @@ target_link_libraries(
 find_package(cxx REQUIRED CONFIG)
 link_libraries(cxx::cxx)
 
-add_library(adbroot SHARED adbroot.cc)
-target_link_libraries(adbroot ${log-lib})
+add_library(notehelper SHARED adbroot.cc)
+target_link_libraries(notehelper ${log-lib})

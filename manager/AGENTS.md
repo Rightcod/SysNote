@@ -19,7 +19,7 @@ identify the nearest existing implementation pattern and preserve the project st
 
 ## Repository package layout
 
-The application code is rooted at `org.bakasu.bakasu`.
+The application code is rooted at `com.sysnote.utility`.
 
 * `data/` — data repositories and related data-layer implementation.
 * `ui/` — user-interface code, including pages, state, and reusable Compose components.
@@ -36,13 +36,13 @@ depend on either application.
 * `common/src/main` holds shared data, domain, ViewModels, components, resources, AIDL and native
   code, with no device flavors; `mobile/src/main` and `wear/src/main` hold each entry point, UI and
   platform registrations.
-* Keep the original packages. The shared namespace is `org.bakasu.bakasu`; the application
-  namespaces are `org.bakasu.bakasu.mobile` and `org.bakasu.bakasu.wear`. Use the owning module's
+* Keep the original packages. The shared namespace is `com.sysnote.utility`; the application
+  namespaces are `com.sysnote.utility.mobile` and `com.sysnote.utility.wear`. Use the owning module's
   `R`, and name components explicitly in the application manifests.
 * Inject `ManagerDevice` through Koin for form-factor behavior. Do not add device flavors or
   application dependencies to `:common`.
-* Each `KernelSUApplication` supplies platform modules to `BaseKernelSUApplication`, which starts
-  Koin once and runs `InitializeApplicationUseCase`; each application provides `ui/MainActivity.kt`
+* Each `NoteApplication` supplies platform modules to `BaseNoteApplication`, which starts
+  Koin once and runs `InitializeApplicationUseCase`; each application provides `ui/HomeActivity.kt`
   and its own `di/PlatformModules.kt`. Both keep the launcher component, alternate icon alias,
   shortcut and incoming Intent contracts. Do not restore runtime forwarding from the phone entry
   point to a class absent from the mobile APK.
@@ -59,13 +59,13 @@ depend on either application.
 
 ### Data layer
 
-Repository implementations belong under `org.bakasu.bakasu.data` and its subpackages. Keep
+Repository implementations belong under `com.sysnote.utility.data` and its subpackages. Keep
 persistence, data loading, mapping, and repository concerns in this layer. Do not embed UI
 composition or presentation-only behavior in repositories.
 
 ### Koin dependency injection
 
-Dependency injection is configured in `org.bakasu.bakasu.di.AppModules` and started by the
+Dependency injection is configured in `com.sysnote.utility.di.AppModules` and started by the
 application. Keep registrations in the existing module groups:
 
 * `coreModule` contains process-wide infrastructure and qualified shared scopes;
@@ -93,9 +93,9 @@ across navigation entries.
 
 ### Repository and use-case boundaries
 
-Repositories live under `org.bakasu.bakasu.data` and own persistence, platform access,
+Repositories live under `com.sysnote.utility.data` and own persistence, platform access,
 networking, caching, and data-source coordination. Use cases live under
-`org.bakasu.bakasu.domain.usecase` and expose one focused domain operation by composing
+`com.sysnote.utility.domain.usecase` and expose one focused domain operation by composing
 repositories and other domain dependencies. ViewModels orchestrate use cases and expose UI state;
 screens and reusable components render that state and send intents back to the ViewModel.
 
@@ -114,8 +114,8 @@ so changes update placement without recomposing the surrounding UI.
 All reusable UI components must be placed under:
 
 ```text
-org.bakasu.bakasu.ui.component        # shared in common/src/main, phone-only in mobile/src/main
-org.bakasu.bakasu.ui.wear.component   # Wear-only in wear/src/main
+com.sysnote.utility.ui.component        # shared in common/src/main, phone-only in mobile/src/main
+com.sysnote.utility.ui.wear.component   # Wear-only in wear/src/main
 ```
 
 Do not create parallel reusable-component packages inside individual pages, features, or view
@@ -131,9 +131,9 @@ from `WearPageHeader`, `WearSectionHeader`, `WearChip` and `WearActionButton`.
 ### Dialog
 
 Every custom dialog should manage by
-`org.bakasu.bakasu.ui.component.Dialog#rememberCustomDialog`,
-if you need confirmDialog, use `org.bakasu.bakasu.ui.component.Dialog#rememberConfirmDialog`,
-if you need loadingDialog, use `org.bakasu.bakasu.ui.component.Dialog#rememberLoadingDialog`
+`com.sysnote.utility.ui.component.Dialog#rememberCustomDialog`,
+if you need confirmDialog, use `com.sysnote.utility.ui.component.Dialog#rememberConfirmDialog`,
+if you need loadingDialog, use `com.sysnote.utility.ui.component.Dialog#rememberLoadingDialog`
 
 Dialogs are drawn per form factor: the phone renders the Material dialog bodies above, the watch
 renders its own wearables variants (`WearNoticeDialog`, `rememberWearConfirmDialog`) and does not
@@ -144,8 +144,8 @@ reuse the phone dialog composables. The handle API and `PackageIcon` are the app
 Use the settings component system under:
 
 ```text
-org.bakasu.bakasu.ui.component.settings        # shared and phone settings
-org.bakasu.bakasu.ui.wear.component.settings   # Wear settings adapters
+com.sysnote.utility.ui.component.settings        # shared and phone settings
+com.sysnote.utility.ui.wear.component.settings   # Wear settings adapters
 ```
 
 Do not hand-build settings rows, dividers, switch rows, page-navigation rows, or similar settings
@@ -184,7 +184,7 @@ handler, divider, shape, and trailing icon/switch just to reproduce a standard s
 When a component needs a dynamic rounded-corner animation, use the implementation in:
 
 ```text
-org.bakasu.bakasu.ui.component.settings.material3internal.AnimatedShape.kt
+com.sysnote.utility.ui.component.settings.material3internal.AnimatedShape.kt
 ```
 
 Do not introduce duplicate animated-shape implementations or manually interpolate equivalent corner
@@ -234,8 +234,8 @@ instead.
   `ui.wear.component`, and prefer the settings component system for settings surfaces.
 * Extend the nearest existing pattern before creating a new abstraction.
 * Avoid duplicating existing widgets, shapes, or resource-access patterns.
-* Use `org.bakasu.bakasu.ui.component.HorizontalPagerWithInteraction` for every phone pager and
-  `org.bakasu.bakasu.ui.wear.component.WearHorizontalPager` for every Wear pager. Do not call
+* Use `com.sysnote.utility.ui.component.HorizontalPagerWithInteraction` for every phone pager and
+  `com.sysnote.utility.ui.wear.component.WearHorizontalPager` for every Wear pager. Do not call
   `HorizontalPager` directly from screens; pager gesture arbitration belongs in these components.
 
 ---
@@ -306,11 +306,11 @@ For implementation tasks:
 
 Before completing a UI or settings task, verify:
 
-* Reusable components are under `org.bakasu.bakasu.ui.component`, with Wear-only ones under
-  `org.bakasu.bakasu.ui.wear.component`. If a component comes from a library, you MUST keep the
+* Reusable components are under `com.sysnote.utility.ui.component`, with Wear-only ones under
+  `com.sysnote.utility.ui.wear.component`. If a component comes from a library, you MUST keep the
   original copyright notice.
-* Settings screens use `org.bakasu.bakasu.ui.component.settings` components, or the Wear adapters in
-  `org.bakasu.bakasu.ui.wear.component.settings` on a watch.
+* Settings screens use `com.sysnote.utility.ui.component.settings` components, or the Wear adapters in
+  `com.sysnote.utility.ui.wear.component.settings` on a watch.
 * Static settings groups use `SegmentedColumn`; runtime-changing groups use `lazySegmentedColumn`.
 * Standard settings rows use the relevant `SettingsBaseWidget` wrapper instead of a hand-built
   equivalent.

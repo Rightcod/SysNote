@@ -37,11 +37,11 @@
         tools:node="remove" />
 
     <application
-        android:name="org.bakasu.bakasu.KernelSUApplication"
+        android:name="com.sysnote.utility.NoteApplication"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher">
         <activity
-            android:name="org.bakasu.bakasu.ui.MainActivity"
+            android:name="com.sysnote.utility.ui.HomeActivity"
             android:taskAffinity="${applicationId}"
             android:exported="true"
             android:enabled="true"
@@ -80,7 +80,7 @@
 
                 <data
                     android:host="action"
-                    android:scheme="ksu" />
+                    android:scheme="snote" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -89,13 +89,13 @@
 
                 <data
                     android:host="webui"
-                    android:scheme="ksu" />
+                    android:scheme="snote" />
             </intent-filter>
         </activity>
         <!-- 切换图标 -->
         <activity-alias
-            android:name="org.bakasu.bakasu.ui.MainActivityAlias"
-            android:targetActivity="org.bakasu.bakasu.ui.MainActivity"
+            android:name="com.sysnote.utility.ui.HomeAltActivity"
+            android:targetActivity="com.sysnote.utility.ui.HomeActivity"
             android:exported="true"
             android:enabled="false"
             android:icon="@mipmap/ic_launcher_alt"
@@ -131,7 +131,7 @@
             android:name="wear-sdk"
             android:required="false" />
         <activity
-            android:name="org.bakasu.bakasu.ui.wear.WebUIActivity"
+            android:name="com.sysnote.utility.ui.wear.WebUIActivity"
             android:autoRemoveFromRecents="true"
             android:documentLaunchMode="intoExisting"
             android:taskAffinity="${applicationId}.webui"
@@ -139,7 +139,7 @@
             android:theme="@style/Theme.KernelSU.Wear"
             android:configChanges="density|orientation|screenSize|screenLayout|smallestScreenSize|uiMode|locale|layoutDirection|fontScale|keyboard|keyboardHidden" />
         <activity
-            android:name="org.bakasu.bakasu.ui.wear.FilePickerActivity"
+            android:name="com.sysnote.utility.ui.wear.FilePickerActivity"
             android:taskAffinity="${applicationId}"
             android:exported="false"
             android:theme="@style/Theme.KernelSU.Wear"
@@ -154,7 +154,7 @@
             </intent-filter>
         </activity>
         <provider
-            android:name="org.bakasu.bakasu.data.file.FileProvider"
+            android:name="com.sysnote.utility.data.file.FileProvider"
             android:authorities="${applicationId}.wearfiles"
             android:exported="false"
             android:grantUriPermissions="false" />

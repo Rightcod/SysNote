@@ -20,12 +20,6 @@ jobs:
           path: manager
           name: Manager-release
 
-      - name: Download Wear Manager artifact
-        uses: actions/download-artifact@v8
-        with:
-          path: manager
-          name: Wear-Manager-release
-
       - name: Check is rc tags
         id: is_rc_tag
         run: |

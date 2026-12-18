@@ -18,6 +18,6 @@ dependencies {
 
 tasks.jar {
     manifest {
-        attributes("Lint-Registry-v2" to "org.bakasu.bakasu.lint.BakaSuIssueRegistry")
+        attributes("Lint-Registry-v2" to "com.sysnote.utility.lint.SysNoteIssueRegistry")
     }
 }

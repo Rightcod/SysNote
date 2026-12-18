@@ -15,7 +15,7 @@ val baseCFlags = listOf(
 val baseCppFlags = baseCFlags + "-fno-rtti"
 
 android {
-    namespace = "org.bakasu.bakasu"
+    namespace = "com.sysnote.utility"
     compileSdk {
         version = release(rootProject.extra["androidCompileSdkVersion"] as Int) {
             minorApiLevel = rootProject.extra["androidCompileSdkMinorVersion"] as Int

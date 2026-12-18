@@ -12,11 +12,11 @@
         tools:node="remove" />
 
     <application
-        android:name="org.bakasu.bakasu.KernelSUApplication"
+        android:name="com.sysnote.utility.NoteApplication"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher">
         <activity
-            android:name="org.bakasu.bakasu.ui.MainActivity"
+            android:name="com.sysnote.utility.ui.HomeActivity"
             android:exported="true"
             android:enabled="true"
             android:launchMode="standard"
@@ -54,7 +54,7 @@
 
                 <data
                     android:host="action"
-                    android:scheme="ksu" />
+                    android:scheme="snote" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -63,18 +63,18 @@
 
                 <data
                     android:host="webui"
-                    android:scheme="ksu" />
+                    android:scheme="snote" />
             </intent-filter>
         </activity>
         <activity
-            android:name="org.bakasu.bakasu.ui.ManagerActivity"
+            android:name="com.sysnote.utility.ui.ManagerActivity"
             android:autoRemoveFromRecents="true"
             android:exported="false"
             android:launchMode="singleTask"
             android:theme="@style/Theme.KernelSU.Starting" />
         <!-- 切换图标 -->
         <activity
-            android:name="org.bakasu.bakasu.ui.MainActivityAlias"
+            android:name="com.sysnote.utility.ui.HomeAltActivity"
             android:exported="true"
             android:enabled="false"
             android:launchMode="standard"
@@ -114,7 +114,7 @@
 
                 <data
                     android:host="action"
-                    android:scheme="ksu" />
+                    android:scheme="snote" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -123,12 +123,12 @@
 
                 <data
                     android:host="webui"
-                    android:scheme="ksu" />
+                    android:scheme="snote" />
             </intent-filter>
         </activity>
 
         <activity
-            android:name="org.bakasu.bakasu.ui.webui.WebUIActivity"
+            android:name="com.sysnote.utility.ui.webui.WebUIActivity"
             android:autoRemoveFromRecents="true"
             android:documentLaunchMode="intoExisting"
             android:taskAffinity="${applicationId}.webui"
@@ -139,23 +139,23 @@
 
         <!-- Opened internally after Bluetooth app authentication, never by an exported deep link. -->
         <activity
-            android:name="org.bakasu.bakasu.ui.companion.RemoteWebUIActivity"
+            android:name="com.sysnote.utility.ui.companion.RemoteWebUIActivity"
             android:launchMode="singleTask"
             android:autoRemoveFromRecents="true"
             android:taskAffinity="${applicationId}.webui"
             android:exported="false"
             android:theme="@style/Theme.KernelSU.WebUI"
             android:configChanges="density|orientation|screenSize|screenLayout|smallestScreenSize|uiMode|locale|layoutDirection|fontScale|keyboard|keyboardHidden" />
-        <activity android:name="org.bakasu.bakasu.ui.companion.BridgeRequestActivity" android:exported="false" android:theme="@style/Theme.KernelSU" />
+        <activity android:name="com.sysnote.utility.ui.companion.BridgeRequestActivity" android:exported="false" android:theme="@style/Theme.KernelSU" />
         <activity
-            android:name="org.bakasu.bakasu.ui.companion.WearBridgeSetupActivity"
+            android:name="com.sysnote.utility.ui.companion.WearBridgeSetupActivity"
             android:autoRemoveFromRecents="true"
             android:exported="false"
             android:launchMode="singleTask"
             android:theme="@style/Theme.KernelSU.Starting" />
 
         <activity
-            android:name="org.bakasu.bakasu.ui.screen.themeSettings.crop.BackgroundCropActivity"
+            android:name="com.sysnote.utility.ui.screen.themeSettings.crop.BackgroundCropActivity"
             android:exported="false"
             android:theme="@style/Theme.KernelSU" />
     </application>

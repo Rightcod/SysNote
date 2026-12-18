@@ -13,7 +13,7 @@ val androidTargetCompatibility = rootProject.extra["androidTargetCompatibility"]
 val managerPackageName = rootProject.extra["managerPackageName"] as String
 
 android {
-    namespace = "org.bakasu.bakasu.baselineprofile"
+    namespace = "com.sysnote.utility.baselineprofile"
     compileSdk = androidCompileSdkVersion
 
     defaultConfig {

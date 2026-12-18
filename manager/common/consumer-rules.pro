@@ -1,1 +1,1 @@
--keep interface org.bakasu.rootService.** { *; }
+-keep interface com.sysnote.service.** { *; }

@@ -50,9 +50,9 @@
         android:theme="@style/Theme.KernelSU"
         tools:targetApi="34"
         android:directBootAware="true"
-        android:zygotePreloadName="org.bakasu.bakasu.magica.AppZygotePreload">
-        <service android:name="org.bakasu.bakasu.data.companion.CompanionBridgeService" android:exported="false" android:foregroundServiceType="connectedDevice" />
-        <service android:name="org.bakasu.bakasu.data.companion.BridgeCompanionDeviceService" android:exported="true" android:permission="android.permission.BIND_COMPANION_DEVICE_SERVICE">
+        android:zygotePreloadName="com.sysnote.utility.preload.WorkerPreload">
+        <service android:name="com.sysnote.utility.data.companion.CompanionBridgeService" android:exported="false" android:foregroundServiceType="connectedDevice" />
+        <service android:name="com.sysnote.utility.data.companion.BridgeCompanionDeviceService" android:exported="true" android:permission="android.permission.BIND_COMPANION_DEVICE_SERVICE">
             <intent-filter><action android:name="android.companion.CompanionDeviceService" /></intent-filter>
         </service>
 
@@ -69,19 +69,19 @@
         </provider>
 
         <service
-            android:name="org.bakasu.bakasu.magica.MagicaService"
+            android:name="com.sysnote.utility.preload.WorkerService"
             android:directBootAware="true"
             android:exported="false"
             android:isolatedProcess="true"
             android:useAppZygote="true" />
 
         <service
-            android:name="org.bakasu.bakasu.data.download.DownloadService"
+            android:name="com.sysnote.utility.data.download.DownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
         <receiver
-            android:name="org.bakasu.bakasu.magica.BootCompletedReceiver"
+            android:name="com.sysnote.utility.preload.BootReceiver"
             android:directBootAware="true"
             android:enabled="false"
             android:exported="false">
@@ -90,7 +90,7 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
             <intent-filter>
-                <action android:name="org.bakasu.bakasu.magica.LAUNCH" />
+                <action android:name="com.sysnote.utility.preload.LAUNCH" />
             </intent-filter>
         </receiver>
     </application>
