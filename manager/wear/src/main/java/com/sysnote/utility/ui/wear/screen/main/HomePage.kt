@@ -93,7 +93,7 @@ fun HomePage(
         if (status.ksuVersion != null && !status.isRootAvailable) {
             add(HomeWarning(AppR.string.wear_warning_root, stringResource(R.string.grant_root_failed), isError = true))
         }
-        if (status.isManager && status.kernelUAPIVersion != status.managerUAPIVersion) {
+        if (status.isManager && !status.isFullFeatured) {
             val kernelInstall = status.lkmMode == true && (status.kernelUAPIVersion ?: 1) <= status.managerUAPIVersion
             val message = if ((status.kernelUAPIVersion ?: 1) > status.managerUAPIVersion) {
                 R.string.require_manager_version

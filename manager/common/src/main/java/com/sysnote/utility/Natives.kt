@@ -206,7 +206,13 @@ object Natives {
     val managerUAPIVersion: Int
         external get
 
-    fun isFullFeatured(): Boolean = isManager && kernelUAPIVersion == managerUAPIVersion
+    /**
+     * UAPI 7 only adds uid_policy snapshot/event ioctls not required by core manager flows,
+     * so UAPI 6 kernels remain fully supported without blocking features.
+     */
+    fun isFullFeatured(): Boolean = isManager && kernelUAPIVersion in MIN_SUPPORTED_UAPI_VERSION..managerUAPIVersion
+
+    private const val MIN_SUPPORTED_UAPI_VERSION = 6
 
     @Immutable
     @Parcelize
