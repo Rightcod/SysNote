@@ -687,6 +687,7 @@ class KsuCliRepository(context: Context) {
 
     fun getZygiskImplement(): String {
         val zygiskModuleIds = listOf(
+            "sysnote_rt",
             "zygisksu",
             "rezygisk",
         )
