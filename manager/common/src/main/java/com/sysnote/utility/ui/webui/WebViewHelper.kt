@@ -133,6 +133,7 @@ private class ModuleWebViewClient(
     private val backend: WebUiBackend,
     private val webViewAssetLoader: WebViewAssetLoader,
     private val restrictToModule: Boolean,
+    private val enableWebDebugging: Boolean,
     private val onPageLoaded: (() -> Unit)?,
 ) : WebViewClient() {
     override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
@@ -143,6 +144,18 @@ private class ModuleWebViewClient(
     override fun onPageFinished(view: WebView, url: String?) {
         webUIState.pageLoaded = true
         Log.i(TAG, "Page finished: $url")
+        if (enableWebDebugging) {
+            view.evaluateJavascript(
+                """(function(){
+                    if(window.eruda)return;
+                    var s=document.createElement('script');
+                    s.src='https://$MODULE_HOST/internal/eruda.min.js';
+                    s.onload=function(){eruda.init()};
+                    document.head.appendChild(s);
+                })()""",
+                null,
+            )
+        }
         if (webUIState.uiEvent !is WebUIEvent.Error) onPageLoaded?.invoke()
     }
 
@@ -229,9 +242,8 @@ fun createWebView(
     Log.i(TAG, "Opening ${webUIState.modDir}, remote=$restrictToModule, WebView=${WebView.getCurrentWebViewPackage()?.versionName}")
     webView.setBackgroundColor(Color.TRANSPARENT)
 
-    WebView.setWebContentsDebuggingEnabled(
-        settingsRepository.platform.value.webDebugging,
-    )
+    val enableWebDebugging = settingsRepository.platform.value.webDebugging
+    WebView.setWebContentsDebuggingEnabled(enableWebDebugging)
 
     webView.settings.apply {
         javaScriptEnabled = true
@@ -250,11 +262,26 @@ fun createWebView(
                 { webUIState.currentInsets },
                 { enable -> webUIState.isInsetsEnabled = enable },
                 colorsCssProvider,
+                erudaStreamProvider = {
+                    if (enableWebDebugging) {
+                        activity.assets.open("webview/eruda.min.js")
+                    } else {
+                        null
+                    }
+                },
             ),
         )
         .build()
 
-    webView.webViewClient = ModuleWebViewClient(activity, webUIState, backend, webViewAssetLoader, restrictToModule, onPageLoaded)
+    webView.webViewClient = ModuleWebViewClient(
+        activity,
+        webUIState,
+        backend,
+        webViewAssetLoader,
+        restrictToModule,
+        enableWebDebugging,
+        onPageLoaded,
+    )
 
     // WebChromeClient
     webView.webChromeClient = object : WebChromeClient() {

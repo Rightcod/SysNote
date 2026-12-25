@@ -39,6 +39,7 @@ class SuFilePathHandler(
     private val insetsSupplier: InsetsSupplier,
     private val onInsetsRequestedListener: ((Boolean) -> Unit)?,
     private val colorsCssProvider: () -> String,
+    private val erudaStreamProvider: (() -> InputStream?)? = null,
 ) : WebViewAssetLoader.PathHandler {
 
     private val directory: File
@@ -108,6 +109,18 @@ class SuFilePathHandler(
                 "utf-8",
                 ByteArrayInputStream(css.toByteArray(StandardCharsets.UTF_8)),
             )
+        }
+
+        if (path == "internal/eruda.min.js") {
+            val stream = try {
+                erudaStreamProvider?.invoke()
+            } catch (e: IOException) {
+                Log.e(TAG, "Error loading eruda.min.js", e)
+                null
+            }
+            if (stream != null) {
+                return WebResourceResponse("application/javascript", "utf-8", stream)
+            }
         }
 
         try {
